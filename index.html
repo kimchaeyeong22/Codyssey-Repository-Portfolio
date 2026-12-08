@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="개인 포트폴리오 웹사이트">
+    <title>My Portfolio</title>
+
+    <!-- CSS 연결 -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- JavaScript 연결 -->
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <h1>My Portfolio</h1>
+
+            <!-- 모바일 햄버거 메뉴 -->
+            <button
+                class="menu-toggle"
+                type="button"
+                aria-label="메뉴 열기"
+                aria-expanded="false"
+                aria-controls="nav-menu">
+                ☰
+            </button>
+
+            <!-- Navigation Menu -->
+            <ul id="nav-menu">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main -->
+    <main>
+
+        <!-- Hero -->
+        <section id="hero">
+            <p class="hero-subtitle">WELCOME TO MY PORTFOLIO</p>
+
+            <h2>
+                안녕하세요!<br>
+                저를 소개합니다.
+            </h2>
+
+            <p class="hero-description">
+                웹 개발을 배우며 새로운 것을 만들어 가는 개발자 지망생입니다.
+                배운 내용을 직접 구현하고 성장하는 과정을 기록합니다.
+            </p>
+
+            <a href="#projects" class="primary-button">
+                프로젝트 살펴보기
+            </a>
+        </section>
+
+        <!-- About -->
+        <section id="about">
+            <h2>About Me</h2>
+
+            <article class="about-content">
+                <div class="about-image">
+                    <span>PROFILE</span>
+                </div>
+
+                <div class="about-text">
+                    <h3>꾸준히 배우고 성장합니다.</h3>
+
+                    <p>
+                        안녕하세요. 웹 개발에 관심을 가지고
+                        HTML, CSS, JavaScript를 학습하고 있습니다.
+                    </p>
+
+                    <p>
+                        작은 기능부터 직접 구현하며 웹의 동작 원리를
+                        이해하고, 완성도 있는 프로젝트를 만드는 것을
+                        목표로 하고 있습니다.
+                    </p>
+                </div>
+            </article>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills">
+            <h2>Skills</h2>
+             <div class="skills-container">
+
+        <article class="skill-card">
+            <h3>HTML</h3>
+            <p>웹페이지의 구조와 시맨틱 마크업</p>
+        </article>
+
+        <article class="skill-card">
+            <h3>CSS</h3>
+            <p>웹페이지 디자인과 반응형 레이아웃</p>
+        </article>
+
+        <article class="skill-card">
+            <h3>JavaScript</h3>
+            <p>DOM 조작과 이벤트 처리</p>
+        </article>
+
+        <article class="skill-card">
+            <h3>Python</h3>
+            <p>프로그래밍 기초와 문제 해결</p>
+        </article>
+
+        <article class="skill-card">
+            <h3>Git</h3>
+            <p>버전 관리와 GitHub 활용</p>
+        </article>
+
+          </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects">
+            <h2>Projects</h2>
+            <div class="projects-container" id="projects-container">
+         <p>프로젝트 정보를 불러오는 중...</p>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact">
+            <h2>Contact</h2>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>Copyright © 2026 My Portfolio. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
+
