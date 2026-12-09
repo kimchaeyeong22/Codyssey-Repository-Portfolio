@@ -1,0 +1,419 @@
+# 개인 포트폴리오 웹사이트 (Personal Portfolio Website)
+
+## 1. 프로젝트 소개
+
+HTML, CSS, JavaScript를 활용하여 제작한 개인 포트폴리오 웹사이트입니다.
+
+웹 개발 학습 과정에서 익힌 기술을 실제 웹사이트에 적용하고, 프로젝트와 기술 역량을 소개하기 위해 제작했습니다.
+
+반응형 웹 디자인을 적용하여 PC와 모바일 환경에서 모두 사용할 수 있도록 구성했으며, JavaScript를 활용한 다양한 사용자 인터랙션과 GitHub API 연동 기능을 구현했습니다.
+
+- **프로젝트명:** Personal Portfolio Website
+- **개발 목적:** 웹 개발 기술 학습 및 개인 포트폴리오 제작
+- **개발 언어:** HTML, CSS, JavaScript
+- **배포 환경:** GitHub Pages
+
+### 배포 주소
+
+[포트폴리오 웹사이트 바로가기](https://kimchaeyeong22.github.io/Codyssey-Repository-Portfolio/)
+
+### GitHub 저장소
+
+[Codyssey-Repository-Portfolio](https://github.com/kimchaeyeong22/Codyssey-Repository-Portfolio)
+
+---
+
+## 2. 개발 환경 및 사용 기술
+
+| 기술 | 활용 내용 |
+|---|---|
+| HTML5 | 웹페이지 구조 및 콘텐츠 구성 |
+| CSS3 | 레이아웃, 디자인, 반응형 스타일 구현 |
+| JavaScript | 사용자 인터랙션 및 동적 기능 구현 |
+| Fetch API | GitHub API 데이터 요청 |
+| Async/Await | 비동기 데이터 처리 |
+| DOM API | HTML 요소 선택 및 동적 변경 |
+| Intersection Observer | 스크롤 애니메이션 구현 |
+| LocalStorage | 다크 모드 설정 저장 |
+| Git | 소스 코드 버전 관리 |
+| GitHub | 프로젝트 저장소 관리 |
+| GitHub Pages | 정적 웹사이트 배포 |
+
+---
+
+## 3. 프로젝트 디렉터리 구조
+
+```text
+portfolio/
+│
+├── index.html
+│
+├── css/
+│   └── style.css
+│
+├── js/
+│   └── main.js
+│
+├── images/
+│
+├── screenshots/
+│
+└── README.md
+```
+
+### 파일별 역할
+
+- `index.html`: 웹페이지의 기본 구조와 콘텐츠를 작성합니다.
+- `css/style.css`: 색상, 레이아웃, 반응형 디자인 및 애니메이션을 관리합니다.
+- `js/main.js`: GitHub API 연동, 다크 모드, 모바일 메뉴, 스크롤 기능 및 연락처 폼을 처리합니다.
+- `images/`: 웹사이트에 사용할 이미지 파일을 관리합니다.
+- `screenshots/`: 프로젝트 실행 화면을 저장합니다.
+- `README.md`: 프로젝트 소개와 개발 내용 및 사용 기술을 설명합니다.
+
+---
+
+## 4. 웹사이트 주요 구성
+
+웹사이트는 다음 영역으로 구성했습니다.
+
+### 4-1. Header 및 Navigation
+
+- 웹사이트 상단에 로고와 메뉴를 배치했습니다.
+- Home, About, Skills, Projects, Contact 영역으로 이동할 수 있습니다.
+- 모바일 환경에서는 햄버거 메뉴를 사용하도록 구현했습니다.
+- 스크롤 위치가 60px을 초과하면 헤더에 그림자가 표시됩니다.
+
+### 4-2. Hero
+
+- 웹사이트 첫 화면에 해당합니다.
+- 포트폴리오의 주요 제목과 소개 문구를 표시합니다.
+
+### 4-3. About
+
+- 개발자 소개 및 학습 목표를 설명합니다.
+
+### 4-4. Skills
+
+- 학습한 개발 기술과 도구를 소개합니다.
+- HTML, CSS, JavaScript, Python, Git 등의 기술을 정리했습니다.
+
+### 4-5. Projects
+
+- GitHub API를 활용하여 프로젝트 정보를 불러옵니다.
+- 저장소 이름, 프로젝트 설명, 사용 언어 및 GitHub 링크를 표시합니다.
+
+### 4-6. Contact
+
+- 이름, 이메일, 메시지를 입력할 수 있는 연락처 폼을 구성했습니다.
+- 필수 입력 항목과 이메일 형식을 검증합니다.
+
+### 4-7. Footer
+
+- 웹사이트 하단에 위치하며 페이지의 마무리 영역을 담당합니다.
+
+---
+
+## 5. 주요 기능 및 작동 원리
+
+### 5-1. 반응형 웹 디자인 (Responsive Web Design)
+
+CSS Media Query를 사용하여 화면 크기에 따라 레이아웃이 변경되도록 구현했습니다.
+
+```css
+@media (max-width: 767px) {
+    /* 모바일 화면 */
+}
+
+@media (min-width: 768px) {
+    /* 태블릿 이상 */
+}
+
+@media (min-width: 1024px) {
+    /* 데스크톱 */
+}
+```
+
+화면 너비에 따라 콘텐츠의 배치와 크기를 조정하여 다양한 기기에서 사용할 수 있도록 했습니다.
+
+### 5-2. 모바일 햄버거 메뉴
+
+모바일 화면에서는 햄버거 버튼을 표시하고, 버튼을 클릭하면 메뉴가 열리거나 닫히도록 구현했습니다.
+
+주요 사용 기술:
+- `addEventListener()`
+- `classList.toggle()`
+- `classList.contains()`
+- `setAttribute()`
+
+`classList.toggle()`을 사용하여 메뉴의 `active` 클래스를 전환합니다.
+
+또한 `aria-expanded` 속성을 변경하여 메뉴의 열림 상태를 접근성 정보로 제공합니다.
+
+### 5-3. 부드러운 스크롤 이동
+
+CSS의 `scroll-behavior` 속성을 사용했습니다.
+
+```css
+html {
+    scroll-behavior: smooth;
+}
+```
+
+내비게이션 메뉴를 클릭하면 해당 영역으로 부드럽게 이동합니다.
+
+### 5-4. 스크롤에 따른 헤더 효과
+
+JavaScript의 `scroll` 이벤트와 `window.scrollY`를 활용했습니다.
+
+스크롤 위치가 60px을 초과하면 헤더에 `scrolled` 클래스를 추가하고, 최상단으로 돌아오면 클래스를 제거합니다.
+
+```javascript
+window.addEventListener("scroll", function() {
+    if (window.scrollY > 60) {
+        header.classList.add("scrolled");
+    } else {
+        header.classList.remove("scrolled");
+    }
+});
+```
+
+CSS의 `transition`과 `box-shadow`를 사용하여 자연스러운 그림자 효과를 구현했습니다.
+
+### 5-5. 맨 위로 이동 버튼 (Scroll to Top)
+
+페이지를 300px 이상 스크롤하면 화면 오른쪽 아래에 버튼이 표시됩니다.
+
+버튼을 클릭하면 `window.scrollTo()`를 사용하여 페이지 최상단으로 부드럽게 이동합니다.
+
+```javascript
+window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+});
+```
+
+### 5-6. 스크롤 애니메이션 (Intersection Observer)
+
+Intersection Observer API를 활용하여 특정 영역이 화면에 들어올 때 애니메이션이 실행되도록 구현했습니다.
+
+```javascript
+const observer = new IntersectionObserver(
+    function(entries, observer) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    },
+    {
+        threshold: 0.2
+    }
+);
+```
+
+주요 작동 원리:
+
+1. `IntersectionObserver`가 대상 요소의 화면 진입 여부를 감지합니다.
+2. `threshold: 0.2`를 설정하여 요소의 20% 이상이 화면에 들어오면 실행합니다.
+3. `visible` 클래스를 추가하여 CSS 애니메이션을 실행합니다.
+4. `unobserve()`를 사용하여 한 번 실행된 요소의 관찰을 중단합니다.
+
+CSS의 `opacity`, `transform`, `transition`을 활용하여 요소가 아래에서 위로 자연스럽게 나타나도록 구성했습니다.
+
+### 5-7. 다크 모드 (Dark Mode)
+
+JavaScript와 CSS 변수를 활용하여 라이트 모드와 다크 모드를 전환할 수 있도록 구현했습니다.
+
+CSS의 `data-theme` 속성에 따라 색상 변수가 변경됩니다.
+
+```css
+:root {
+    --background-color: #ffffff;
+    --surface-color: #f5f5f5;
+    --text-color: #222222;
+}
+
+[data-theme="dark"] {
+    --background-color: #181818;
+    --surface-color: #252525;
+    --text-color: #ffffff;
+}
+```
+
+사용자가 테마 전환 버튼을 클릭하면 `data-theme` 속성을 변경하고, `localStorage`에 선택한 테마를 저장합니다.
+
+이를 통해 페이지를 새로고침해도 마지막으로 선택한 테마가 유지됩니다.
+
+주요 사용 기술:
+- CSS Custom Properties
+- `setAttribute()`
+- `localStorage.setItem()`
+- `localStorage.getItem()`
+
+### 5-8. GitHub API 연동
+
+Fetch API를 사용하여 GitHub 사용자 저장소 정보를 비동기 방식으로 가져옵니다.
+
+`async/await`를 사용하여 비동기 요청을 처리하고, `filter()`로 특정 저장소를 검색합니다.
+
+```javascript
+const response = await fetch(
+    `https://api.github.com/users/${GITHUB_USERNAME}/repos`
+);
+
+if (!response.ok) {
+    throw new Error("GitHub API 요청 실패");
+}
+
+const repos = await response.json();
+
+const portfolioRepo = repos.filter(
+    repo => repo.name === "Codyssey-Repository-Portfolio"
+);
+```
+
+가져온 데이터는 `map()`을 사용하여 HTML 프로젝트 카드로 변환하고, `join("")`으로 하나의 문자열로 연결합니다.
+
+표시하는 정보:
+- 저장소 이름
+- 프로젝트 설명
+- 사용 언어
+- GitHub 저장소 링크
+
+### 5-9. GitHub API 예외 및 상태 처리
+
+API 요청 과정에서 발생할 수 있는 상황을 구분하여 처리했습니다.
+
+| 상황 | 처리 방법 |
+|---|---|
+| 데이터 요청 중 | 로딩 메시지 표시 |
+| 정상적으로 데이터 수신 | 프로젝트 카드 표시 |
+| 프로젝트가 없는 경우 | 안내 메시지 표시 |
+| API 요청 실패 | 오류 메시지 표시 |
+
+`try...catch`를 사용하여 API 요청 중 발생하는 오류를 처리하고, `catch`에서 사용자에게 오류 메시지를 표시하도록 구현했습니다.
+
+### 5-10. 연락처 폼 유효성 검사
+
+JavaScript를 사용하여 연락처 폼의 입력값을 검증합니다.
+
+주요 검증 항목:
+
+1. 이름 입력 여부 확인
+2. 이메일 입력 여부 확인
+3. 메시지 입력 여부 확인
+4. 이메일 정규식을 활용한 형식 검사
+5. 정상 입력 시 완료 메시지 표시 및 폼 초기화
+
+이메일 검증에는 정규표현식을 사용했습니다.
+
+```javascript
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+```
+
+`preventDefault()`를 사용하여 기본 폼 제출 동작을 방지하고 JavaScript에서 입력값을 직접 검증합니다.
+
+※ 현재 연락처 폼은 입력값 검증과 제출 완료 메시지를 보여주는 프런트엔드 기능입니다. 실제 이메일 전송 기능은 구현하지 않았습니다.
+
+---
+
+## 6. 테스트 및 검증 결과
+
+구현한 기능이 정상적으로 작동하는지 브라우저에서 직접 확인했습니다.
+
+| 테스트 항목 | 테스트 내용 | 결과 |
+|---|---|---|
+| 반응형 레이아웃 | 모바일 화면에서 레이아웃 확인 | 통과 |
+| 햄버거 메뉴 | 메뉴 열기 및 닫기 | 통과 |
+| 부드러운 스크롤 | 내비게이션 메뉴 이동 | 통과 |
+| 헤더 스크롤 효과 | 60px 초과 시 그림자 표시 | 통과 |
+| 맨 위로 이동 | 300px 초과 시 버튼 표시 및 이동 | 통과 |
+| Intersection Observer | 화면 진입 시 애니메이션 실행 | 통과 |
+| 다크 모드 | 테마 전환 및 새로고침 후 유지 | 통과 |
+| GitHub API 정상 요청 | 프로젝트 카드 표시 | 통과 |
+| GitHub API 오류 처리 | 잘못된 사용자 이름으로 요청 실패 확인 | 통과 |
+| GitHub API 빈 결과 | 존재하지 않는 저장소 이름으로 검색 | 통과 |
+| 연락처 폼 | 빈 항목 및 잘못된 이메일 검증 | 통과 |
+| GitHub Pages | 배포된 웹사이트 접속 확인 | 통과 |
+
+---
+
+## 7. Git 및 GitHub 관리
+
+Git을 사용하여 프로젝트의 변경 사항을 관리하고 GitHub 원격 저장소에 업로드했습니다.
+
+주요 명령어:
+
+```powershell
+# Git 저장소 초기화
+git init
+
+# 원격 저장소 연결
+git remote add origin https://github.com/kimchaeyeong22/Codyssey-Repository-Portfolio.git
+
+# 변경 파일 추가
+git add .
+
+# 커밋
+git commit -m "Initial commit: Portfolio website"
+
+# GitHub에 업로드
+git push -u origin master
+
+# 이후 변경 사항 업로드
+git add .
+git commit -m "Add portfolio features and improvements"
+git push
+
+# 작업 상태 확인
+git status
+```
+
+GitHub Pages를 이용하여 별도의 서버 구축 없이 정적 웹사이트를 배포했습니다.
+
+---
+
+## 8. GitHub Pages 배포
+
+GitHub 저장소의 Settings에서 Pages를 설정했습니다.
+
+- Source: Deploy from a branch
+- Branch: master
+- Folder: / (root)
+
+배포 완료 후 다음 주소에서 웹사이트에 접속할 수 있습니다.
+
+**배포 주소:**  
+https://kimchaeyeong22.github.io/Codyssey-Repository-Portfolio/
+
+---
+
+## 9. 프로젝트를 통해 배운 점
+
+이번 프로젝트를 통해 HTML, CSS, JavaScript의 기본 문법을 실제 웹사이트에 적용하는 경험을 쌓았습니다.
+
+특히 다음과 같은 내용을 학습했습니다.
+
+1. HTML 시맨틱 구조를 활용하여 웹페이지의 영역을 구분하는 방법을 익혔습니다.
+2. CSS 변수를 활용하여 색상과 디자인을 일관성 있게 관리하는 방법을 배웠습니다.
+3. Media Query를 활용하여 화면 크기에 따라 레이아웃을 변경하는 반응형 웹 디자인을 구현했습니다.
+4. JavaScript의 DOM API와 이벤트 리스너를 사용하여 사용자와 상호작용하는 기능을 만들었습니다.
+5. Fetch API와 Async/Await를 사용하여 외부 API 데이터를 비동기 방식으로 가져오는 방법을 익혔습니다.
+6. `map()`, `filter()` 등의 배열 메서드를 활용하여 데이터를 가공하고 화면에 출력했습니다.
+7. LocalStorage를 사용하여 사용자 설정을 브라우저에 저장하고 유지하는 방법을 배웠습니다.
+8. Intersection Observer API를 사용하여 스크롤 위치에 따라 애니메이션을 실행하는 방법을 익혔습니다.
+9. Git과 GitHub를 활용하여 소스 코드를 관리하고 GitHub Pages로 웹사이트를 배포하는 과정을 경험했습니다.
+10. 기능 구현뿐 아니라 오류 처리와 다양한 테스트 상황을 고려하는 것이 중요하다는 점을 배웠습니다.
+
+---
+
+## 10. 결론
+
+이번 프로젝트는 웹 개발의 기본 기술을 실제 결과물로 연결하는 것을 목표로 진행했습니다.
+
+단순히 정적인 웹페이지를 제작하는 데 그치지 않고, 반응형 디자인, 다크 모드, 스크롤 애니메이션, GitHub API 연동 등 다양한 기능을 직접 구현했습니다.
+
+또한 기능별 테스트를 통해 정상 작동 여부와 예외 상황을 확인하고, GitHub Pages를 이용하여 실제 웹사이트로 배포했습니다.
+
+앞으로도 새로운 기술을 학습하고 기존 기능을 개선하면서 지속적으로 포트폴리오를 발전시켜 나갈 계획입니다.
