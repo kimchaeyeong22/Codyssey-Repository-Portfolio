@@ -63,6 +63,13 @@ header {
     position: sticky;
     top: 0;
     z-index: 100;
+
+    transition: box-shadow 0.3s ease;
+}
+
+/* 스크롤 시 헤더 스타일 */
+header.scrolled {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
 }
 
 nav {
@@ -279,15 +286,28 @@ nav ul a:hover {
     }
 }
 
-/* 모바일 메뉴 공간 확보 */
+/* 모바일 화면 */
 @media (max-width: 767px) {
     nav {
         flex-wrap: wrap;
     }
 
-    nav ul {
-        gap: 12px;
-        flex-wrap: wrap;
+    /* 햄버거 버튼 표시 */
+    .menu-toggle {
+        display: block;
+    }
+
+    /* 기본 메뉴 숨기기 */
+    #nav-menu {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        gap: 15px;
+    }
+
+    /* 메뉴 열림 상태 */
+    #nav-menu.active {
+        display: flex;
     }
 }
 
@@ -368,4 +388,109 @@ nav ul a:hover {
 
 .project-card a:hover {
     text-decoration: underline;
+}
+
+
+
+/* Contact Form */
+#contact-form {
+    max-width: 600px;
+    margin-top: 30px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    box-sizing: border-box;
+    background-color: var(--surface-color);
+    color: var(--text-color);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+#contact-form button {
+    padding: 12px 24px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+#contact-form button:hover {
+    opacity: 0.85;
+}
+
+#form-status {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* Scroll to Top Button */
+#scroll-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+
+    width: 45px;
+    height: 45px;
+
+    border: none;
+    border-radius: 50%;
+
+    background-color: var(--primary-color);
+    color: white;
+
+    font-size: 24px;
+    cursor: pointer;
+
+    display: none;
+    z-index: 100;
+
+    transition: opacity 0.3s;
+}
+
+#scroll-top:hover {
+    opacity: 0.8;
+}
+
+
+/* Scroll Animation */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
 }
