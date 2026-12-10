@@ -61,6 +61,9 @@ portfolio/
 └── README.md
 ```
 
+<img width="430" height="361" alt="스크린샷 2026-12-08 124159" src="https://github.com/user-attachments/assets/64794b1c-37a9-4426-be82-c7b983afaa80" />
+
+
 ### 파일별 역할
 
 - `index.html`: 웹페이지의 기본 구조와 콘텐츠를 작성합니다.
