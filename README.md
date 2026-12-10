@@ -458,6 +458,9 @@ JavaScript를 사용하여 연락처 폼의 입력값을 검증합니다.
 4. 이메일 정규식을 활용한 형식 검사
 5. 정상 입력 시 완료 메시지 표시 및 폼 초기화
 
+<img width="846" height="644" alt="스크린샷 2026-12-08 161409" src="https://github.com/user-attachments/assets/cd0c48ea-0139-4775-8b74-728bc1d4c3b9" />
+
+
 이메일 검증에는 정규표현식을 사용했습니다.
 
 ```javascript
