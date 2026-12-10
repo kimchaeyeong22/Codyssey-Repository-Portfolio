@@ -311,9 +311,42 @@ parent.addEventListener("click", function(event) {
 
 ---
 
-## 6. 주요 기능 및 작동 원리
+## 6. CSS 레이아웃 설계: Flexbox와 Grid
 
-### 6-1. 반응형 웹 디자인 (Responsive Web Design)
+본 프로젝트에서는 요소의 배치 목적에 따라 Flexbox와 CSS Grid를 구분하여 사용했습니다.
+
+### 6-1. Flexbox (1차원 레이아웃)
+
+Flexbox는 가로 또는 세로 중 하나의 방향을 기준으로 요소를 정렬하는 데 적합합니다.
+
+본 프로젝트에서는 다음과 같은 요소의 정렬에 활용했습니다.
+
+- Header 내부의 로고, 메뉴, 버튼 배치
+- Navigation 메뉴의 가로 및 세로 정렬
+- 카드 내부 요소의 간격과 정렬
+
+### 6-2. CSS Grid (2차원 레이아웃)
+
+CSS Grid는 행과 열을 동시에 활용하여 요소를 격자 형태로 배치하는 데 적합합니다.
+
+본 프로젝트에서는 프로젝트 카드 목록처럼 여러 요소를 행과 열로 정렬하는 레이아웃에 활용했습니다.
+
+### 6-3. Flexbox와 Grid의 선택 기준
+
+| 구분 | Flexbox | CSS Grid |
+|---|---|---|
+| 레이아웃 차원 | 1차원 | 2차원 |
+| 배치 기준 | 하나의 주축 | 행과 열 |
+| 주요 목적 | 요소 정렬 및 간격 조절 | 격자형 영역 구성 |
+| 활용 예시 | 헤더 및 메뉴 정렬 | 프로젝트 카드 배치 |
+
+Flexbox는 한 방향으로 요소를 정렬할 때, Grid는 행과 열을 함께 고려하여 여러 요소를 배치할 때 선택했습니다.
+
+이를 통해 각 영역의 목적에 적합한 레이아웃을 구성하고 다양한 화면 크기에 대응할 수 있도록 했습니다.
+
+## 7. 주요 기능 및 작동 원리
+
+### 7-1. 반응형 웹 디자인 (Responsive Web Design)
 
 CSS Media Query를 사용하여 화면 크기에 따라 레이아웃이 변경되도록 구현했습니다.
 
@@ -333,7 +366,7 @@ CSS Media Query를 사용하여 화면 크기에 따라 레이아웃이 변경�
 
 화면 너비에 따라 콘텐츠의 배치와 크기를 조정하여 다양한 기기에서 사용할 수 있도록 했습니다.
 
-### 6-2. 모바일 햄버거 메뉴
+### 7-2. 모바일 햄버거 메뉴
 
 <img width="1009" height="1062" alt="스크린샷 2026-12-09 122522" src="https://github.com/user-attachments/assets/7b6f726a-9d9f-4cf9-a509-64c445bfa850" />
 
@@ -364,7 +397,7 @@ html {
 
 내비게이션 메뉴를 클릭하면 해당 영역으로 부드럽게 이동합니다.
 
-### 6-4. 스크롤에 따른 헤더 효과
+### 7-4. 스크롤에 따른 헤더 효과
 
 JavaScript의 `scroll` 이벤트와 `window.scrollY`를 활용했습니다.
 
@@ -382,7 +415,7 @@ window.addEventListener("scroll", function() {
 
 CSS의 `transition`과 `box-shadow`를 사용하여 자연스러운 그림자 효과를 구현했습니다.
 
-### 6-5. 맨 위로 이동 버튼 (Scroll to Top)
+### 7-5. 맨 위로 이동 버튼 (Scroll to Top)
 
 <img width="1100" height="993" alt="스크린샷 2026-12-09 130632" src="https://github.com/user-attachments/assets/1c5c6cef-05d6-4e20-92cd-bba0e7ec7a57" />
 (맨 위로 버튼이 적용된 화면)
@@ -399,7 +432,7 @@ window.scrollTo({
 });
 ```
 
-### 6-6. 스크롤 애니메이션 (Intersection Observer)
+### 7-6. 스크롤 애니메이션 (Intersection Observer)
 
 Intersection Observer API를 활용하여 특정 영역이 화면에 들어올 때 애니메이션이 실행되도록 구현했습니다.
 
@@ -428,7 +461,7 @@ const observer = new IntersectionObserver(
 
 CSS의 `opacity`, `transform`, `transition`을 활용하여 요소가 아래에서 위로 자연스럽게 나타나도록 구성했습니다.
 
-### 6-7. 다크 모드 (Dark Mode)
+### 7-7. 다크 모드 (Dark Mode)
 
 <img width="1686" height="1766" alt="스크린샷 2026-12-09 120417" src="https://github.com/user-attachments/assets/11d1002c-6772-4fa5-af25-bf9494983226" />
 
@@ -463,7 +496,7 @@ CSS의 `data-theme` 속성에 따라 색상 변수가 변경됩니다.
 - `localStorage.setItem()`
 - `localStorage.getItem()`
 
-### 6-8. GitHub API 연동
+### 7-8. GitHub API 연동
 
 Fetch API를 사용하여 GitHub 사용자 저장소 정보를 비동기 방식으로 가져옵니다.
 
@@ -493,7 +526,7 @@ const portfolioRepo = repos.filter(
 - 사용 언어
 - GitHub 저장소 링크
 
-### 6-9. GitHub API 예외 및 상태 처리
+### 7-9. GitHub API 예외 및 상태 처리
 
 API 요청 과정에서 발생할 수 있는 상황을 구분하여 처리했습니다.
 
@@ -506,7 +539,7 @@ API 요청 과정에서 발생할 수 있는 상황을 구분하여 처리했습
 
 `try...catch`를 사용하여 API 요청 중 발생하는 오류를 처리하고, `catch`에서 사용자에게 오류 메시지를 표시하도록 구현했습니다.
 
-### 6-10. 연락처 폼 유효성 검사
+### 7-10. 연락처 폼 유효성 검사
 
 JavaScript를 사용하여 연락처 폼의 입력값을 검증합니다.
 
@@ -533,7 +566,7 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 ---
 
-## 7. 테스트 및 검증 결과
+## 8. 테스트 및 검증 결과
 
 구현한 기능이 정상적으로 작동하는지 브라우저에서 직접 확인했습니다.
 
@@ -554,7 +587,7 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 ---
 
-## 8. Git 및 GitHub 관리
+## 9. Git 및 GitHub 관리
 
 Git을 사용하여 프로젝트의 변경 사항을 관리하고 GitHub 원격 저장소에 업로드했습니다.
 
@@ -589,7 +622,7 @@ GitHub Pages를 이용하여 별도의 서버 구축 없이 정적 웹사이트�
 
 ---
 
-## 9. GitHub Pages 배포
+## 10. GitHub Pages 배포
 
 GitHub 저장소의 Settings에서 Pages를 설정했습니다.
 
@@ -604,7 +637,7 @@ https://kimchaeyeong22.github.io/Codyssey-Repository-Portfolio/
 
 ---
 
-## 10. 프로젝트를 통해 배운 점
+## 11. 프로젝트를 통해 배운 점
 
 이번 프로젝트를 통해 HTML, CSS, JavaScript의 기본 문법을 실제 웹사이트에 적용하는 경험을 쌓았습니다.
 
@@ -623,7 +656,7 @@ https://kimchaeyeong22.github.io/Codyssey-Repository-Portfolio/
 
 ---
 
-## 11. 결론
+## 12. 결론
 
 이번 프로젝트는 웹 개발의 기본 기술을 실제 결과물로 연결하는 것을 목표로 진행했습니다.
 
