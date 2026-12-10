@@ -209,6 +209,49 @@ themeToggle.addEventListener("click", function() {
 | `setAttribute()` | HTML 속성 설정 |
 | `textContent` | 요소의 텍스트 변경 |
 
+### 4-6-1. #### addEventListener()를 사용하는 이유
+
+```
+themeToggle.addEventListener("click", function() {
+    // 다크 모드 전환
+});
+```
+
+본 프로젝트에서는 HTML 요소의 이벤트를 처리할 때 인라인 이벤트 속성인 `onclick` 대신 JavaScript의 `addEventListener()`를 사용했습니다.
+
+선택한 이유는 다음과 같습니다.
+
+1. **관심사의 분리:** HTML은 웹페이지 구조를 담당하고 JavaScript는 이벤트와 기능을 담당하도록 역할을 분리할 수 있습니다.
+2. **유지보수성:** HTML과 JavaScript의 코드가 분리되어 있어 기능을 수정하거나 추가하기 쉽습니다.
+3. **이벤트위임(Event Delegation):** 부모 요소에 이벤트 리스너를 등록하고 이벤트 전파를 활용하면 여러 자식 요소의 이벤트를 하나의 리스너로 처리할 수 있습니다. 다만 본 프로젝트에서는 주로 각 요소에 직접 이벤트 리스너를 등록했습니다.
+4. **중복 등록 관리:** 동일한 함수 참조와 동일한 이벤트 조건으로 리스너를 등록하면 중복 등록되지 않습니다. 이를 통해 이벤트 리스너를 보다 체계적으로 관리할 수 있습니다.
+
+이러한 이유로 `addEventListener()`를 사용하여 이벤트 처리와 HTML 구조를 분리하고 코드의 가독성 및 유지보수성을 높였습니다.
+
+### 4-6-2. 번외: 다른 방식
+
+### 4-6-2-1. 인라인 이벤트 방식
+
+```
+<button onclick="changeTheme()">테마 변경</button>
+```
+### 4-6-2-2. addEventListener 방식
+
+```
+button.addEventListener("click", changeTheme);
+```
+
+### 4-6-2-3. 이벤트위임 (Event Delegation)
+
+```
+parent.addEventListener("click", function(event) {
+    if (event.target.matches("button")) {
+        console.log("버튼 클릭");
+    }
+});
+```
+
+
 ### 4-7. 웹 개발의 기본 작업 순서
 
 본 프로젝트는 다음과 같은 순서로 제작했습니다.
