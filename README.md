@@ -72,50 +72,202 @@ portfolio/
 
 ---
 
-## 4. 웹사이트 주요 구성
+## 4. 웹 개발 기초 개념 및 HTML 구조 이해
+
+### 4-1. 웹 개발의 기본 구성 요소
+
+웹페이지는 HTML, CSS, JavaScript 세 가지 기술을 중심으로 구성됩니다.
+
+| 기술 | 역할 | 주요 기능 |
+|---|---|---|
+| HTML | 웹페이지의 구조 | 제목, 문단, 메뉴, 버튼, 입력 폼 구성 |
+| CSS | 웹페이지의 디자인 | 색상, 글꼴, 여백, 레이아웃, 반응형 디자인 |
+| JavaScript | 웹페이지의 동작 | 버튼 이벤트, 메뉴 전환, 데이터 처리, API 연동 |
+
+각 기술의 역할을 비유하면 다음과 같습니다.
+
+- HTML: 웹페이지의 뼈대
+- CSS: 웹페이지의 외관과 디자인
+- JavaScript: 웹페이지의 기능과 동작
+
+### 4-2. HTML 문서의 기본 구조
+
+HTML 문서는 크게 `head`와 `body` 영역으로 구분됩니다.
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <!-- 웹페이지 콘텐츠 -->
+</body>
+</html>
+```
+
+| 태그 및 속성 | 역할 |
+|---|---|
+| `<!DOCTYPE html>` | HTML5 문서임을 선언 |
+| `<html>` | HTML 문서 전체를 감싸는 최상위 요소 |
+| `<head>` | 문서 설정 및 외부 파일 연결 |
+| `<body>` | 실제 화면에 표시되는 콘텐츠 |
+| `<meta charset="UTF-8">` | 한글 및 다양한 문자 표현 |
+| `viewport` | 모바일 화면 크기에 맞춘 표시 설정 |
+| `<title>` | 브라우저 탭에 표시되는 제목 |
+| `<link>` | CSS 파일 연결 |
+| `<script>` | JavaScript 파일 연결 |
+| `defer` | HTML 분석이 끝난 뒤 JavaScript 실행 |
+
+### 4-3. 시맨틱 HTML(Semantic HTML)
+
+시맨틱 HTML은 태그에 의미를 부여하여 웹페이지의 구조를 명확하게 작성하는 방식입니다.
+
+본 프로젝트에서는 다음과 같은 시맨틱 태그를 활용했습니다.
+
+| 태그 | 역할 | 프로젝트 적용 |
+|---|---|---|
+| `<header>` | 웹페이지 상단 영역 | 사이트 제목 및 메뉴 |
+| `<nav>` | 내비게이션 영역 | Home, About, Skills 등의 메뉴 |
+| `<main>` | 주요 콘텐츠 영역 | 포트폴리오 본문 |
+| `<section>` | 주제별 콘텐츠 영역 | Hero, About, Skills, Projects, Contact |
+| `<article>` | 독립적인 콘텐츠 | 프로젝트 카드 |
+| `<footer>` | 웹페이지 하단 영역 | 저작권 및 하단 정보 |
+
+시맨틱 태그를 사용하면 HTML 구조를 이해하기 쉬워지고 검색엔진과 보조 기술이 콘텐츠의 의미를 파악하는 데 도움이 됩니다.
+
+### 4-4. 주요 HTML 태그와 속성
+
+| 태그 및 속성 | 설명 |
+|---|---|
+| `<h1>` ~ `<h6>` | 제목의 계층 표현 |
+| `<p>` | 문단 작성 |
+| `<div>` | 콘텐츠 영역 그룹화 |
+| `<span>` | 문장 내부 요소 그룹화 |
+| `<ul>`, `<li>` | 순서 없는 목록과 항목 |
+| `<a>` | 다른 페이지 또는 위치로 이동하는 링크 |
+| `<button>` | 특정 기능을 실행하는 버튼 |
+| `<form>` | 사용자 입력 영역 |
+| `<label>` | 입력 항목의 이름 |
+| `<input>` | 한 줄 입력 필드 |
+| `<textarea>` | 여러 줄 입력 필드 |
+| `id` | 특정 요소를 식별하는 고유한 이름 |
+| `class` | 여러 요소에 공통으로 적용하는 이름 |
+| `href` | 링크의 이동 목적지 |
+| `src` | 외부 파일의 경로 |
+| `required` | 필수 입력 지정 |
+| `placeholder` | 입력 안내 문구 |
+| `aria-label` | 보조 기술을 위한 요소 설명 |
+
+### 4-5. ID와 CLASS의 차이
+
+HTML 요소를 CSS와 JavaScript에서 선택하고 관리하기 위해 `id`와 `class`를 사용합니다.
+
+```html
+<section id="projects">
+    <article class="project-card">프로젝트 1</article>
+    <article class="project-card">프로젝트 2</article>
+</section>
+```
+
+| 구분 | ID | CLASS |
+|---|---|---|
+| 목적 | 특정 요소 식별 | 여러 요소 그룹화 |
+| HTML 작성 | `id="projects"` | `class="project-card"` |
+| CSS 선택자 | `#projects` | `.project-card` |
+| 주요 특징 | 문서 내 고유하게 사용 | 여러 요소에 반복 사용 가능 |
+
+### 4-6. HTML과 JavaScript의 연결
+
+HTML은 웹페이지의 구조를 만들고, JavaScript는 HTML 요소를 선택하여 기능을 실행합니다.
+
+```javascript
+const themeToggle = document.querySelector("#theme-toggle");
+
+themeToggle.addEventListener("click", function() {
+    console.log("버튼 클릭");
+});
+```
+
+주요 JavaScript 메서드와 역할은 다음과 같습니다.
+
+| 메서드 | 역할 |
+|---|---|
+| `querySelector()` | CSS 선택자를 이용해 첫 번째 요소 선택 |
+| `querySelectorAll()` | 조건에 맞는 모든 요소 선택 |
+| `addEventListener()` | 클릭, 입력 등의 이벤트 감지 |
+| `classList.add()` | 클래스 추가 |
+| `classList.remove()` | 클래스 제거 |
+| `classList.toggle()` | 클래스 추가 및 제거 전환 |
+| `setAttribute()` | HTML 속성 설정 |
+| `textContent` | 요소의 텍스트 변경 |
+
+### 4-7. 웹 개발의 기본 작업 순서
+
+본 프로젝트는 다음과 같은 순서로 제작했습니다.
+
+1. **HTML 구조 설계:** 웹페이지의 전체 영역과 콘텐츠 구성
+2. **HTML 작성:** 제목, 문단, 메뉴, 버튼, 입력 폼 구현
+3. **CSS 디자인:** 색상, 글꼴, 레이아웃 및 반응형 디자인 적용
+4. **JavaScript 기능 구현:** 이벤트 처리, 다크 모드, 메뉴 전환 등
+5. **API 연동:** GitHub 저장소 정보 가져오기
+6. **기능 테스트:** PC와 모바일 화면 및 예외 상황 확인
+7. **GitHub 업로드:** Git을 이용한 변경 이력 관리
+8. **웹사이트 배포:** GitHub Pages를 이용한 웹사이트 공개
+
+이러한 구조를 이해하면 HTML, CSS, JavaScript가 서로 어떤 역할을 담당하고 어떻게 연결되는지 파악할 수 있습니다.
+
+---
+
+
+## 5. 웹사이트 주요 구성
 
 웹사이트는 다음 영역으로 구성했습니다.
 
-### 4-1. Header 및 Navigation
+### 5-1. Header 및 Navigation
 
 - 웹사이트 상단에 로고와 메뉴를 배치했습니다.
 - Home, About, Skills, Projects, Contact 영역으로 이동할 수 있습니다.
 - 모바일 환경에서는 햄버거 메뉴를 사용하도록 구현했습니다.
 - 스크롤 위치가 60px을 초과하면 헤더에 그림자가 표시됩니다.
 
-### 4-2. Hero
+### 5-2. Hero
 
 - 웹사이트 첫 화면에 해당합니다.
 - 포트폴리오의 주요 제목과 소개 문구를 표시합니다.
 
-### 4-3. About
+### 5-3. About
 
 - 개발자 소개 및 학습 목표를 설명합니다.
 
-### 4-4. Skills
+### 5-4. Skills
 
 - 학습한 개발 기술과 도구를 소개합니다.
 - HTML, CSS, JavaScript, Python, Git 등의 기술을 정리했습니다.
 
-### 4-5. Projects
+### 5-5. Projects
 
 - GitHub API를 활용하여 프로젝트 정보를 불러옵니다.
 - 저장소 이름, 프로젝트 설명, 사용 언어 및 GitHub 링크를 표시합니다.
 
-### 4-6. Contact
+### 5-6. Contact
 
 - 이름, 이메일, 메시지를 입력할 수 있는 연락처 폼을 구성했습니다.
 - 필수 입력 항목과 이메일 형식을 검증합니다.
 
-### 4-7. Footer
+### 5-7. Footer
 
 - 웹사이트 하단에 위치하며 페이지의 마무리 영역을 담당합니다.
 
 ---
 
-## 5. 주요 기능 및 작동 원리
+## 6. 주요 기능 및 작동 원리
 
-### 5-1. 반응형 웹 디자인 (Responsive Web Design)
+### 6-1. 반응형 웹 디자인 (Responsive Web Design)
 
 CSS Media Query를 사용하여 화면 크기에 따라 레이아웃이 변경되도록 구현했습니다.
 
@@ -135,7 +287,7 @@ CSS Media Query를 사용하여 화면 크기에 따라 레이아웃이 변경�
 
 화면 너비에 따라 콘텐츠의 배치와 크기를 조정하여 다양한 기기에서 사용할 수 있도록 했습니다.
 
-### 5-2. 모바일 햄버거 메뉴
+### 6-2. 모바일 햄버거 메뉴
 
 모바일 화면에서는 햄버거 버튼을 표시하고, 버튼을 클릭하면 메뉴가 열리거나 닫히도록 구현했습니다.
 
@@ -149,7 +301,7 @@ CSS Media Query를 사용하여 화면 크기에 따라 레이아웃이 변경�
 
 또한 `aria-expanded` 속성을 변경하여 메뉴의 열림 상태를 접근성 정보로 제공합니다.
 
-### 5-3. 부드러운 스크롤 이동
+### 6-3. 부드러운 스크롤 이동
 
 CSS의 `scroll-behavior` 속성을 사용했습니다.
 
@@ -161,7 +313,7 @@ html {
 
 내비게이션 메뉴를 클릭하면 해당 영역으로 부드럽게 이동합니다.
 
-### 5-4. 스크롤에 따른 헤더 효과
+### 6-4. 스크롤에 따른 헤더 효과
 
 JavaScript의 `scroll` 이벤트와 `window.scrollY`를 활용했습니다.
 
@@ -179,7 +331,7 @@ window.addEventListener("scroll", function() {
 
 CSS의 `transition`과 `box-shadow`를 사용하여 자연스러운 그림자 효과를 구현했습니다.
 
-### 5-5. 맨 위로 이동 버튼 (Scroll to Top)
+### 6-5. 맨 위로 이동 버튼 (Scroll to Top)
 
 페이지를 300px 이상 스크롤하면 화면 오른쪽 아래에 버튼이 표시됩니다.
 
@@ -192,7 +344,7 @@ window.scrollTo({
 });
 ```
 
-### 5-6. 스크롤 애니메이션 (Intersection Observer)
+### 6-6. 스크롤 애니메이션 (Intersection Observer)
 
 Intersection Observer API를 활용하여 특정 영역이 화면에 들어올 때 애니메이션이 실행되도록 구현했습니다.
 
@@ -221,7 +373,7 @@ const observer = new IntersectionObserver(
 
 CSS의 `opacity`, `transform`, `transition`을 활용하여 요소가 아래에서 위로 자연스럽게 나타나도록 구성했습니다.
 
-### 5-7. 다크 모드 (Dark Mode)
+### 6-7. 다크 모드 (Dark Mode)
 
 JavaScript와 CSS 변수를 활용하여 라이트 모드와 다크 모드를 전환할 수 있도록 구현했습니다.
 
@@ -251,7 +403,7 @@ CSS의 `data-theme` 속성에 따라 색상 변수가 변경됩니다.
 - `localStorage.setItem()`
 - `localStorage.getItem()`
 
-### 5-8. GitHub API 연동
+### 6-8. GitHub API 연동
 
 Fetch API를 사용하여 GitHub 사용자 저장소 정보를 비동기 방식으로 가져옵니다.
 
@@ -281,7 +433,7 @@ const portfolioRepo = repos.filter(
 - 사용 언어
 - GitHub 저장소 링크
 
-### 5-9. GitHub API 예외 및 상태 처리
+### 6-9. GitHub API 예외 및 상태 처리
 
 API 요청 과정에서 발생할 수 있는 상황을 구분하여 처리했습니다.
 
@@ -294,7 +446,7 @@ API 요청 과정에서 발생할 수 있는 상황을 구분하여 처리했습
 
 `try...catch`를 사용하여 API 요청 중 발생하는 오류를 처리하고, `catch`에서 사용자에게 오류 메시지를 표시하도록 구현했습니다.
 
-### 5-10. 연락처 폼 유효성 검사
+### 6-10. 연락처 폼 유효성 검사
 
 JavaScript를 사용하여 연락처 폼의 입력값을 검증합니다.
 
@@ -318,7 +470,7 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 ---
 
-## 6. 테스트 및 검증 결과
+## 7. 테스트 및 검증 결과
 
 구현한 기능이 정상적으로 작동하는지 브라우저에서 직접 확인했습니다.
 
@@ -339,7 +491,7 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 ---
 
-## 7. Git 및 GitHub 관리
+## 8. Git 및 GitHub 관리
 
 Git을 사용하여 프로젝트의 변경 사항을 관리하고 GitHub 원격 저장소에 업로드했습니다.
 
@@ -374,7 +526,7 @@ GitHub Pages를 이용하여 별도의 서버 구축 없이 정적 웹사이트�
 
 ---
 
-## 8. GitHub Pages 배포
+## 9. GitHub Pages 배포
 
 GitHub 저장소의 Settings에서 Pages를 설정했습니다.
 
@@ -389,7 +541,7 @@ https://kimchaeyeong22.github.io/Codyssey-Repository-Portfolio/
 
 ---
 
-## 9. 프로젝트를 통해 배운 점
+## 10. 프로젝트를 통해 배운 점
 
 이번 프로젝트를 통해 HTML, CSS, JavaScript의 기본 문법을 실제 웹사이트에 적용하는 경험을 쌓았습니다.
 
@@ -408,7 +560,7 @@ https://kimchaeyeong22.github.io/Codyssey-Repository-Portfolio/
 
 ---
 
-## 10. 결론
+## 11. 결론
 
 이번 프로젝트는 웹 개발의 기본 기술을 실제 결과물로 연결하는 것을 목표로 진행했습니다.
 
