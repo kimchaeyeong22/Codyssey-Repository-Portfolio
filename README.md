@@ -341,6 +341,10 @@ CSS의 `transition`과 `box-shadow`를 사용하여 자연스러운 그림자 �
 
 ### 6-5. 맨 위로 이동 버튼 (Scroll to Top)
 
+<img width="1100" height="993" alt="스크린샷 2026-12-09 130632" src="https://github.com/user-attachments/assets/1c5c6cef-05d6-4e20-92cd-bba0e7ec7a57" />
+(맨 위로 버튼이 적용된 화면)
+
+
 페이지를 300px 이상 스크롤하면 화면 오른쪽 아래에 버튼이 표시됩니다.
 
 버튼을 클릭하면 `window.scrollTo()`를 사용하여 페이지 최상단으로 부드럽게 이동합니다.
