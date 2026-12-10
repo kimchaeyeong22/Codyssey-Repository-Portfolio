@@ -49,10 +49,10 @@ portfolio/
 ├── index.html
 │
 ├── css/
-│   └── style.css
+│   └── styles.css
 │
 ├── js/
-│   └── main.js
+│   └── app.js
 │
 ├── images/
 │
@@ -67,8 +67,8 @@ portfolio/
 ### 파일별 역할
 
 - `index.html`: 웹페이지의 기본 구조와 콘텐츠를 작성합니다.
-- `css/style.css`: 색상, 레이아웃, 반응형 디자인 및 애니메이션을 관리합니다.
-- `js/main.js`: GitHub API 연동, 다크 모드, 모바일 메뉴, 스크롤 기능 및 연락처 폼을 처리합니다.
+- `css/styles.css`: 색상, 레이아웃, 반응형 디자인 및 애니메이션을 관리합니다.
+- `js/app.js`: GitHub API 연동, 다크 모드, 모바일 메뉴, 스크롤 기능 및 연락처 폼을 처리합니다.
 - `images/`: 웹사이트에 사용할 이미지 파일을 관리합니다.
 - `screenshots/`: 프로젝트 실행 화면을 저장합니다.
 - `README.md`: 프로젝트 소개와 개발 내용 및 사용 기술을 설명합니다.
@@ -104,8 +104,8 @@ HTML 문서는 크게 `head`와 `body` 영역으로 구분됩니다.
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Portfolio</title>
-    <link rel="stylesheet" href="css/style.css">
-    <script src="js/main.js" defer></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/app.js" defer></script>
 </head>
 <body>
     <!-- 웹페이지 콘텐츠 -->
