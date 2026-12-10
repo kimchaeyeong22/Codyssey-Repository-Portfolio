@@ -375,6 +375,11 @@ CSS의 `opacity`, `transform`, `transition`을 활용하여 요소가 아래에�
 
 ### 6-7. 다크 모드 (Dark Mode)
 
+<img width="1686" height="1766" alt="스크린샷 2026-12-09 120417" src="https://github.com/user-attachments/assets/11d1002c-6772-4fa5-af25-bf9494983226" />
+
+(다크 모드가 적용된 화면)
+
+
 JavaScript와 CSS 변수를 활용하여 라이트 모드와 다크 모드를 전환할 수 있도록 구현했습니다.
 
 CSS의 `data-theme` 속성에 따라 색상 변수가 변경됩니다.
