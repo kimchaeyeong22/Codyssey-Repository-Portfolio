@@ -82,81 +82,77 @@ contactForm.addEventListener("submit", function(event) {
     contactForm.reset();
 });
 
-
 // Dark Mode Toggle
+
 const themeToggle = document.querySelector("#theme-toggle");
-
-// 저장된 테마 불러오기
-const savedTheme = localStorage.getItem("theme");
-
-if (savedTheme) {
-    document.documentElement.setAttribute("data-theme", savedTheme);
-    themeToggle.textContent = savedTheme === "dark" ? "☀️" : "🌙";
-}
-
-// 테마 변경 및 저장
-themeToggle.addEventListener("click", function() {
-    const currentTheme = document.documentElement.getAttribute("data-theme");
-
-    const newTheme = currentTheme === "dark" ? "light" : "dark";
-
-    document.documentElement.setAttribute("data-theme", newTheme);
-    localStorage.setItem("theme", newTheme);
-
-    themeToggle.textContent = newTheme === "dark" ? "☀️" : "🌙";
-});
-
-
-
-// Mobile Hamburger Menu
 const menuToggle = document.querySelector(".menu-toggle");
 const navMenu = document.querySelector("#nav-menu");
-
-menuToggle.addEventListener("click", function() {
-    navMenu.classList.toggle("active");
-
-    const isOpen = navMenu.classList.contains("active");
-
-    menuToggle.setAttribute("aria-expanded", isOpen);
-    menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "메뉴 닫기" : "메뉴 열기"
-    );
-
-    menuToggle.textContent = isOpen ? "✕" : "☰";
-});
-
-// Header Scroll Effect
 const header = document.querySelector("header");
-
-window.addEventListener("scroll", function() {
-    if (window.scrollY > 60) {
-        header.classList.add("scrolled");
-    } else {
-        header.classList.remove("scrolled");
-    }
-});
-
-// Scroll to Top Button
 const scrollTopButton = document.querySelector("#scroll-top");
 
-// 스크롤 위치에 따라 버튼 표시
-window.addEventListener("scroll", function() {
-    if (window.scrollY > 300) {
-        scrollTopButton.style.display = "block";
-    } else {
-        scrollTopButton.style.display = "none";
-    }
+// 중앙 상태 객체
+const savedTheme = localStorage.getItem("theme");
+
+const STATE = {
+    theme: savedTheme === "dark" ? "dark" : "light",
+    menuOpen: false,
+    headerScrolled: window.scrollY > 60,
+    scrollTopVisible: window.scrollY > 300
+};
+
+// 상태에 따라 화면 갱신
+function renderUI() {
+    // 다크 모드
+    document.documentElement.setAttribute("data-theme", STATE.theme);
+    themeToggle.textContent = STATE.theme === "dark" ? "☀️" : "🌙";
+
+    // 모바일 메뉴
+    navMenu.classList.toggle("active", STATE.menuOpen);
+    menuToggle.setAttribute("aria-expanded", STATE.menuOpen);
+    menuToggle.setAttribute(
+        "aria-label",
+        STATE.menuOpen ? "메뉴 닫기" : "메뉴 열기"
+    );
+    menuToggle.textContent = STATE.menuOpen ? "✕" : "☰";
+
+    // 헤더
+    header.classList.toggle("scrolled", STATE.headerScrolled);
+
+    // 맨 위로 버튼
+    scrollTopButton.style.display =
+        STATE.scrollTopVisible ? "block" : "none";
+}
+
+// 최초 화면 갱신
+renderUI();
+
+// 다크 모드 전환
+themeToggle.addEventListener("click", function() {
+    STATE.theme = STATE.theme === "dark" ? "light" : "dark";
+    localStorage.setItem("theme", STATE.theme);
+    renderUI();
 });
 
-// 버튼 클릭 시 맨 위로 이동
+// 모바일 메뉴 전환
+menuToggle.addEventListener("click", function() {
+    STATE.menuOpen = !STATE.menuOpen;
+    renderUI();
+});
+
+// 스크롤 상태 관리
+window.addEventListener("scroll", function() {
+    STATE.headerScrolled = window.scrollY > 60;
+    STATE.scrollTopVisible = window.scrollY > 300;
+    renderUI();
+});
+
+// 맨 위로 이동
 scrollTopButton.addEventListener("click", function() {
     window.scrollTo({
         top: 0,
         behavior: "smooth"
     });
 });
-
 
 // Scroll Animation - Intersection Observer
 const fadeElements = document.querySelectorAll(

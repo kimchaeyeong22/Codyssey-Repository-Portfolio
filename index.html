@@ -7,6 +7,16 @@
     <meta name="description" content="개인 포트폴리오 웹사이트">
     <title>My Portfolio</title>
 
+     <!-- 다크 모드 초기 설정 -->
+    <script>
+        const initialTheme = localStorage.getItem("theme");
+
+        if (initialTheme === "dark") {
+            document.documentElement.setAttribute("data-theme", "dark");
+        }
+    </script>
+
+
     <!-- CSS 연결 -->
     <link rel="stylesheet" href="css/styles.css">
 

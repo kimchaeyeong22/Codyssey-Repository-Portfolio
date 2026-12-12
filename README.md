@@ -566,6 +566,75 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 ---
 
+### ### 7-11. 중앙 상태 관리(State Management)
+
+이번 프로젝트에서는 여러 UI 기능의 상태를 일관되게 관리하기 위해 중앙 `STATE` 객체를 구현했습니다.
+
+기존에는 다크 모드, 모바일 메뉴, 헤더 스크롤 효과, 맨 위로 버튼이 각각 독립적으로 DOM을 변경하는 방식이었습니다. 이를 개선하기 위해 주요 UI 상태를 하나의 객체로 통합했습니다.
+
+**1) 중앙 STATE 객체**
+
+```javascript
+const STATE = {
+    theme: savedTheme === "dark" ? "dark" : "light",
+    menuOpen: false,
+    headerScrolled: window.scrollY > 60,
+    scrollTopVisible: window.scrollY > 300
+};
+```
+
+각 속성은 다음과 같은 UI 상태를 관리합니다.
+
+| 상태 | 역할 |
+|---|---|
+| `theme` | 라이트 모드와 다크 모드 관리 |
+| `menuOpen` | 모바일 메뉴 열림 및 닫힘 관리 |
+| `headerScrolled` | 스크롤에 따른 헤더 그림자 표시 관리 |
+| `scrollTopVisible` | 맨 위로 버튼 표시 여부 관리 |
+
+**2) renderUI() 함수**
+
+`renderUI()` 함수는 중앙 STATE 객체의 값을 읽어 실제 화면에 반영합니다.
+
+```javascript
+function renderUI() {
+    document.documentElement.setAttribute("data-theme", STATE.theme);
+    themeToggle.textContent = STATE.theme === "dark" ? "☀️" : "🌙";
+
+    navMenu.classList.toggle("active", STATE.menuOpen);
+
+    header.classList.toggle("scrolled", STATE.headerScrolled);
+
+    scrollTopButton.style.display =
+        STATE.scrollTopVisible ? "block" : "none";
+}
+```
+
+상태가 변경될 때 `renderUI()`를 호출하여 관련 UI를 갱신하도록 구성했습니다.
+
+**3) 상태 변경과 화면 갱신**
+
+각 기능의 이벤트 리스너에서 STATE 값을 변경한 다음 `renderUI()`를 호출합니다.
+
+- 다크 모드 버튼 클릭: `STATE.theme` 변경
+- 모바일 메뉴 클릭: `STATE.menuOpen` 변경
+- 스크롤 이벤트: `STATE.headerScrolled`, `STATE.scrollTopVisible` 변경
+
+페이지가 처음 실행될 때도 `renderUI()`를 호출하여 초기 상태를 화면에 반영합니다.
+
+**4) localStorage를 활용한 테마 저장**
+
+다크 모드 설정은 `localStorage`에 저장하여 브라우저를 닫았다가 다시 접속해도 마지막으로 선택한 테마가 유지되도록 구현했습니다.
+
+**5) 중앙 상태 관리의 장점**
+
+- 상태를 한곳에서 관리하여 코드의 가독성과 유지보수성을 높일 수 있습니다.
+- 상태 변경과 화면 갱신 과정을 일관되게 관리할 수 있습니다.
+- 여러 UI 기능의 상태를 쉽게 파악하고 수정할 수 있습니다.
+- 향후 React와 같은 프레임워크의 상태 관리 개념을 이해하는 데 도움이 됩니다.
+
+※ 본 프로젝트에서는 순수 JavaScript로 상태 변경 후 `renderUI()`를 직접 호출하는 방식을 사용했습니다. React처럼 상태 변경만으로 자동 렌더링되는 구조는 아닙니다.
+
 ## 8. 테스트 및 검증 결과
 
 구현한 기능이 정상적으로 작동하는지 브라우저에서 직접 확인했습니다.
