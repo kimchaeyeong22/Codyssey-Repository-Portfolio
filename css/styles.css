@@ -21,7 +21,7 @@
 }
 
 /* 다크 모드 색상 */
-[data-theme="dark"] {
+.dark-mode {
     --background-color: #181818;
     --surface-color: #252525;
     --text-color: #ffffff;

@@ -8,17 +8,19 @@
     <title>My Portfolio</title>
 
      <!-- 다크 모드 초기 설정 -->
-    <script>
-        const initialTheme = localStorage.getItem("theme");
+<script>
+    const initialTheme = localStorage.getItem("theme");
 
-        if (initialTheme === "dark") {
-            document.documentElement.setAttribute("data-theme", "dark");
-        }
-    </script>
+    if (initialTheme === "dark") {
+        document.documentElement.classList.add("dark-mode");
+    }
+</script>
+
+<!-- CSS 연결 -->
+<link rel="stylesheet" href="css/styles.css">
 
 
-    <!-- CSS 연결 -->
-    <link rel="stylesheet" href="css/styles.css">
+
 
     <!-- JavaScript 연결 -->
     <script src="js/app.js" defer></script>

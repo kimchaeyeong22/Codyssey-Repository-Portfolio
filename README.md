@@ -476,7 +476,7 @@ CSS의 `opacity`, `transform`, `transition`을 활용하여 요소가 아래에�
 
 JavaScript와 CSS 변수를 활용하여 라이트 모드와 다크 모드를 전환할 수 있도록 구현했습니다.
 
-CSS의 `data-theme` 속성에 따라 색상 변수가 변경됩니다.
+CSS의 `.dark-mode` 클래스가 적용되면 다크 모드용 색상 변수가 활성화됩니다.
 
 ```css
 :root {
@@ -485,20 +485,21 @@ CSS의 `data-theme` 속성에 따라 색상 변수가 변경됩니다.
     --text-color: #222222;
 }
 
-[data-theme="dark"] {
+.dark-mode {
     --background-color: #181818;
     --surface-color: #252525;
     --text-color: #ffffff;
 }
 ```
 
-사용자가 테마 전환 버튼을 클릭하면 `data-theme` 속성을 변경하고, `localStorage`에 선택한 테마를 저장합니다.
+`renderUI()` 함수에서 `classList.toggle()`을 사용하여 `STATE.theme` 값에 따라 `dark-mode` 클래스를 추가하거나 제거합니다. 테마 선택은 `localStorage`에 저장하여 새로고침 후에도 유지됩니다.
 
-이를 통해 페이지를 새로고침해도 마지막으로 선택한 테마가 유지됩니다.
+페이지가 처음 로드될 때는 CSS 파일이 적용되기 전에 `localStorage`의 테마를 읽고 `dark-mode` 클래스를 미리 추가하여 초기 화면이 라이트 모드로 잠깐 표시되는 현상을 방지합니다.
 
 주요 사용 기술:
 - CSS Custom Properties
-- `setAttribute()`
+- `classList.toggle()`
+- `classList.add()`
 - `localStorage.setItem()`
 - `localStorage.getItem()`
 
@@ -604,7 +605,11 @@ const STATE = {
 
 ```javascript
 function renderUI() {
-    document.documentElement.setAttribute("data-theme", STATE.theme);
+    document.documentElement.classList.toggle(
+        "dark-mode",
+        STATE.theme === "dark"
+    );
+
     themeToggle.textContent = STATE.theme === "dark" ? "☀️" : "🌙";
 
     navMenu.classList.toggle("active", STATE.menuOpen);

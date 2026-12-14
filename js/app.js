@@ -103,7 +103,10 @@ const STATE = {
 // 상태에 따라 화면 갱신
 function renderUI() {
     // 다크 모드
-    document.documentElement.setAttribute("data-theme", STATE.theme);
+    document.documentElement.classList.toggle(
+    "dark-mode",
+    STATE.theme === "dark"
+);
     themeToggle.textContent = STATE.theme === "dark" ? "☀️" : "🌙";
 
     // 모바일 메뉴
