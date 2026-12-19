@@ -251,6 +251,91 @@ parent.addEventListener("click", function(event) {
 });
 ```
 
+### 4-6-3. ES6+ 주요 문법 이해
+
+ES6(ECMAScript 2015)는 JavaScript의 문법과 기능을 개선한 표준 버전입니다. ES6 이후에도 여러 기능이 추가되었으며, 이러한 최신 JavaScript 문법을 통틀어 ES6+라고 표현합니다.
+
+본 프로젝트에서는 코드의 가독성과 유지보수성을 높이기 위해 다음 문법을 활용했습니다.
+
+**1) const와 let**
+
+변수를 선언할 때 사용하는 키워드입니다.
+
+```javascript
+const GITHUB_USERNAME = "kimchaeyeong22";
+let count = 0;
+```
+
+- `const`: 변수에 다른 값을 다시 할당할 수 없도록 선언합니다.
+- `let`: 변수에 새로운 값을 다시 할당할 수 있도록 선언합니다.
+- 가능하면 값이 재할당되지 않는 변수에는 `const`를 사용하고, 값이 변경되어야 하는 변수에는 `let`을 사용합니다.
+
+참고로 `const`로 선언한 객체나 배열은 내부 속성이나 요소를 변경할 수 있지만, 변수 자체에 다른 객체나 배열을 다시 할당할 수는 없습니다.
+
+**2) 화살표 함수(Arrow Function)**
+
+화살표 함수는 `function` 키워드 대신 `=>`를 사용하여 함수를 간결하게 작성하는 문법입니다.
+
+```javascript
+const portfolioRepo = repos.filter(
+    repo => repo.name === "Codyssey-Repository-Portfolio"
+);
+```
+
+- `repo`: 배열에서 현재 검사하는 저장소 객체입니다.
+- `=>`: 화살표 함수의 매개변수와 실행 내용을 구분합니다.
+- `repo.name === "Codyssey-Repository-Portfolio"`: 저장소 이름이 지정한 이름과 일치하는지 확인합니다.
+
+본 프로젝트에서는 `filter()`의 조건을 간결하게 작성하는 데 활용했습니다.
+
+**3) 템플릿 리터럴(Template Literal)**
+
+백틱(`)을 사용하여 문자열을 작성하고 `${}` 안에 변수나 표현식을 삽입하는 문법입니다.
+
+```javascript
+const apiUrl = `https://api.github.com/users/${GITHUB_USERNAME}/repos`;
+```
+
+일반 문자열을 `+` 연산자로 연결하는 것보다 읽기 쉽고, 변수나 표현식을 문자열 안에 자연스럽게 포함할 수 있습니다.
+
+본 프로젝트에서는 GitHub 사용자 이름을 API 요청 주소에 삽입하는 데 활용했습니다.
+
+**4) 배열 메서드 map()과 filter()**
+
+배열에 저장된 데이터를 조건에 따라 검색하거나 새로운 형태로 변환할 때 사용하는 메서드입니다.
+
+```javascript
+const portfolioRepo = repos.filter(
+    repo => repo.name === "Codyssey-Repository-Portfolio"
+);
+```
+
+`filter()`는 조건에 맞는 요소만 모아 새로운 배열을 반환합니다.
+
+```javascript
+const projectCards = portfolioRepo.map(repo => `
+    <article class="project-card">
+        <h3>${repo.name}</h3>
+        <p>${repo.description || "프로젝트 설명이 없습니다."}</p>
+    </article>
+`);
+```
+
+`map()`은 배열의 각 요소를 지정한 형태로 변환하여 새로운 배열을 반환합니다.
+
+본 프로젝트에서는 `filter()`로 특정 GitHub 저장소를 찾고, `map()`으로 프로젝트 정보를 HTML 카드 형태로 변환했습니다.
+
+### 4-6-4. ES6+ 문법을 사용하는 이유
+
+ES6+ 문법을 활용하면 다음과 같은 장점이 있습니다.
+
+1. **가독성 향상:** 화살표 함수와 템플릿 리터럴을 사용하여 코드를 간결하게 작성할 수 있습니다.
+2. **유지보수성 향상:** `const`와 `let`을 구분하여 변수의 재할당 가능 여부를 명확하게 관리할 수 있습니다.
+3. **데이터 처리 편의성:** `map()`과 `filter()`를 사용하여 배열 데이터를 검색하고 변환할 수 있습니다.
+4. **코드 구조 개선:** 최신 JavaScript 문법을 활용하여 반복적이고 복잡한 코드를 줄일 수 있습니다.
+
+
+
 
 ### 4-7. 웹 개발의 기본 작업 순서
 
