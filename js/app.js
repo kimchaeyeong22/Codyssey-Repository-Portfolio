@@ -164,12 +164,12 @@ const fadeElements = document.querySelectorAll(
 
 const observer = new IntersectionObserver(
     function(entries, observer) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("visible");
-                observer.unobserve(entry.target);
-            }
-        });
+        entries.forEach(({ isIntersecting, target }) => {
+    if (isIntersecting) {
+        target.classList.add("visible");
+        observer.unobserve(target);
+    }
+});
     },
     {
         threshold: 0.2
