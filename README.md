@@ -369,6 +369,38 @@ const projectCards = portfolioRepo.map(repo => `
 
 본 프로젝트에서는 `filter()`로 특정 GitHub 저장소를 찾고, `map()`으로 프로젝트 정보를 HTML 카드 형태로 변환했습니다.
 
+
+
+**5) 구조분해 할당(Destructuring Assignment)**
+
+구조분해 할당은 객체나 배열에 저장된 값을 각각의 변수에 간단하게 저장할 수 있는 JavaScript 문법입니다.
+
+본 프로젝트에서는 Intersection Observer의 콜백 함수에서 구조분해 할당을 활용했습니다.
+
+```javascript
+entries.forEach(({ isIntersecting, target }) => {
+    if (isIntersecting) {
+        target.classList.add("visible");
+        observer.unobserve(target);
+    }
+});
+```
+
+기존에는 객체의 속성에 접근하기 위해 `entry.isIntersecting`, `entry.target`과 같이 작성할 수 있지만, 구조분해 할당을 사용하면 필요한 값을 바로 꺼내서 사용할 수 있습니다.
+
+- `isIntersecting`: 감시 대상 요소가 화면에 들어왔는지 확인하는 값입니다.
+- `target`: 현재 감시하고 있는 HTML 요소입니다.
+- `{ isIntersecting, target }`: 객체에서 필요한 두 가지 속성을 변수로 가져옵니다.
+
+**구조분해 할당을 사용하는 이유**
+
+1. 객체에 저장된 필요한 값을 간결하게 가져올 수 있습니다.
+2. 반복적인 객체 속성 접근을 줄일 수 있습니다.
+3. 코드의 가독성과 유지보수성을 높일 수 있습니다.
+
+
+
+
 ### 4-6-4. ES6+ 문법을 사용하는 이유
 
 ES6+ 문법을 활용하면 다음과 같은 장점이 있습니다.
